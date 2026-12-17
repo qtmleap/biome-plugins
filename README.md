@@ -29,6 +29,10 @@ git submodule add https://github.com/qtmleap/biome-plugins.git biome-plugins
 
 ### 一般 (JS / TS)
 
+#### [`max-file-lines.grit`](./max-file-lines.grit)
+400 行以上のファイルを警告します。
+**意図:** 1 ファイルに責務が肥大化するのを防ぎ、モジュール・コンポーネント単位への分割を促す。
+
 #### [`no-let.grit`](./biome-plugins/no-let.grit)
 `let` を禁止し `const` を強制します。
 **意図:** 再代入が必要なケースは実際にはほとんどなく、可変変数はバグの温床になりやすい。
