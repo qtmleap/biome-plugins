@@ -12,13 +12,17 @@ git submodule で取り込むのが推奨です。
 git submodule add https://github.com/qtmleap/biome-plugins.git biome-plugins
 ```
 
-`biome.json` で参照します。
+`biome.json` で参照します。ファイル名規則（全 `.ts` / `.tsx` の `kebab-case` 統一）は `preset.json` を `extends` で取り込めます。
 
 ```json
 {
+  "extends": ["./biome-plugins/preset.json"],
   "plugins": [
-    "./biome-plugins/biome-plugins/no-let.grit",
-    "./biome-plugins/biome-plugins/no-new-date.grit"
+    "./biome-plugins/max-file-lines.grit",
+    "./biome-plugins/no-js-import-extension.grit",
+    "./biome-plugins/no-relative-import.grit",
+    "./biome-plugins/no-let.grit",
+    "./biome-plugins/no-new-date.grit"
   ]
 }
 ```
@@ -27,7 +31,25 @@ git submodule add https://github.com/qtmleap/biome-plugins.git biome-plugins
 
 ## ルール一覧
 
+### 共有プリセット
+
+#### [`preset.json`](./preset.json)
+Biome 組み込みの `style/useFilenamingConvention` を `filenameCases: ["kebab-case"]`（`warn`）で有効化します。
+**意図:** shadcn/ui 等を含め全 `.ts` / `.tsx` を例外ゼロで `kebab-case` に統一し、OS 間の大文字小文字差異による事故と命名揺れを防ぐ。
+
 ### 一般 (JS / TS)
+
+#### [`max-file-lines.grit`](./max-file-lines.grit)
+400 行以上のファイルを警告します。
+**意図:** 肥大化したファイルは責務分離のサイン。400 行を目安にモジュール分割を促す。
+
+#### [`no-js-import-extension.grit`](./no-js-import-extension.grit)
+ローカル相対パスや `@` パスエイリアスからの `.js` / `.jsx` / `.mjs` / `.cjs` 拡張子付き import / export を警告します（`highlight.js` のような外部パッケージ名は除外）。
+**意図:** Bun / Vite / `moduleResolution: "bundler"` 前提の TypeScript プロジェクトでは拡張子省略に揃え、`.ts` から `.js` を import する表記揺れを防ぐ。
+
+#### [`no-relative-import.grit`](./no-relative-import.grit)
+`./` / `../` の相対パス import / export を警告し、`@` パスエイリアス（`@client/...` / `@server/...` / `@shared/...` 等）の利用を促します。
+**意図:** ディレクトリ階層の移動やファイル分割時に相対パスが崩れるのを防ぎ、依存先を絶対エイリアスで一目で分かるようにする。
 
 #### [`max-file-lines.grit`](./max-file-lines.grit)
 400 行以上のファイルを警告します。
